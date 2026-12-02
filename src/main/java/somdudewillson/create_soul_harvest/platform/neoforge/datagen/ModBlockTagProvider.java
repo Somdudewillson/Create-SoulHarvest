@@ -100,7 +100,7 @@ public class ModBlockTagProvider extends BlockTagsProvider {
 		tag(ModTags.Blocks.BIOCIDE_HIGH_CONSUME)
 				.add(Blocks.PUMPKIN)
 				.add(Blocks.CARVED_PUMPKIN)
-				.add(Blocks.BEEHIVE)
+				.add(Blocks.BEE_NEST)
 				.addTag(BlockTags.LOGS_THAT_BURN);
 
 		// Spell interaction tags
