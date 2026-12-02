@@ -1,5 +1,8 @@
 {
   "values": [
+    "minecraft:pumpkin",
+    "minecraft:carved_pumpkin",
+    "minecraft:beehive",
     "#minecraft:logs_that_burn"
   ]
 }

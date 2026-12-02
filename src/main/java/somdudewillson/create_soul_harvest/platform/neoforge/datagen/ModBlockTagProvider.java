@@ -76,6 +76,11 @@ public class ModBlockTagProvider extends BlockTagsProvider {
 				.add(Blocks.TALL_GRASS, Blocks.FERN)
 				.add(Blocks.LILY_PAD)
 				.add(Blocks.MOSS_CARPET)
+				.add(Blocks.HANGING_ROOTS)
+				.add(Blocks.CRIMSON_ROOTS)
+				.add(Blocks.WARPED_ROOTS)
+				.add(Blocks.VINE)
+				.add(Blocks.CAVE_VINES)
 				.addTag(BlockTags.FLOWERS)
 				.addTag(BlockTags.SAPLINGS)
 				.addOptional(ResourceLocation.withDefaultNamespace("short_grass"))
@@ -87,9 +92,15 @@ public class ModBlockTagProvider extends BlockTagsProvider {
 				.add(Blocks.SWEET_BERRY_BUSH)
 				.add(Blocks.SUGAR_CANE)
 				.add(Blocks.BAMBOO)
-				.add(Blocks.MOSS_BLOCK);
+				.add(Blocks.BAMBOO_BLOCK)
+				.add(Blocks.MOSS_BLOCK)
+				.add(Blocks.MANGROVE_ROOTS)
+				.add(Blocks.MUDDY_MANGROVE_ROOTS);
 
 		tag(ModTags.Blocks.BIOCIDE_HIGH_CONSUME)
+				.add(Blocks.PUMPKIN)
+				.add(Blocks.CARVED_PUMPKIN)
+				.add(Blocks.BEEHIVE)
 				.addTag(BlockTags.LOGS_THAT_BURN);
 
 		// Spell interaction tags
