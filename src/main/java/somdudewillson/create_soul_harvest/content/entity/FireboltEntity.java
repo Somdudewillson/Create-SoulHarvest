@@ -90,11 +90,13 @@ public class FireboltEntity extends AbstractHurtingProjectile {
 
 	@Override
 	protected ParticleOptions getTrailParticle() {
-		return null;
+		return ParticleTypes.FLAME;
 	}
 
 	@Override
 	public void tick() {
+		super.tick();
+		
 		if (this.level().isClientSide()) {
 			Vec3 currentPos = this.position();
 			Vec3 oldPos = new Vec3(this.xo, this.yo, this.zo);
@@ -113,8 +115,6 @@ public class FireboltEntity extends AbstractHurtingProjectile {
 		} else {
 			checkFlammableBlocksAlongPath();
 		}
-
-		super.tick();
 	}
 
 	@SuppressWarnings("deprecation")
