@@ -242,10 +242,13 @@ public class ModEntityTypeTagProvider extends EntityTypeTagsProvider {
 				EntityType.GUARDIAN,
 				EntityType.ELDER_GUARDIAN,
 				EntityType.WITHER,
-				EntityType.ENDER_DRAGON
+				EntityType.ENDER_DRAGON,
+				EntityType.ZOMBIE,
+				EntityType.DROWNED,
+				EntityType.HUSK
 		)
 		.addTag(EntityTypeTags.SKELETONS)
-		.addTag(EntityTypeTags.ZOMBIES);
+		.addOptionalTag(EntityTypeTags.ZOMBIES);
 
 		// Modded mob compatibility
 		ModdedMobTagCompat moddedMobCompat = new ModdedMobTagCompat();
