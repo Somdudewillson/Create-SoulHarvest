@@ -41,15 +41,15 @@
     "minecraft:zombie_horse",
     "minecraft:skeleton_horse",
     {
+      "id": "minecraft:armadillo",
+      "required": false
+    },
+    {
       "id": "friendsandfoes:moobloom",
       "required": false
     },
     {
       "id": "friendsandfoes:glare",
-      "required": false
-    },
-    {
-      "id": "minecraft:armadillo",
       "required": false
     },
     {
@@ -65,11 +65,11 @@
       "required": false
     },
     {
-      "id": "supplementaries:red_merchant",
+      "id": "friendsandfoes:tuff_golem",
       "required": false
     },
     {
-      "id": "friendsandfoes:tuff_golem",
+      "id": "supplementaries:red_merchant",
       "required": false
     }
   ]

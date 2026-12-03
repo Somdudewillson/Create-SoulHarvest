@@ -15,11 +15,11 @@
       "required": false
     },
     {
-      "id": "artifacts:mimic",
+      "id": "friendsandfoes:wildfire",
       "required": false
     },
     {
-      "id": "friendsandfoes:wildfire",
+      "id": "artifacts:mimic",
       "required": false
     }
   ]

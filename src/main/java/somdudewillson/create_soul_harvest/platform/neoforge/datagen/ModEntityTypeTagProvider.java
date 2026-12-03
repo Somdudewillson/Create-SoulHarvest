@@ -12,6 +12,7 @@ import net.neoforged.neoforge.common.data.ExistingFileHelper;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import somdudewillson.create_soul_harvest.SoulHarvestMod;
+import somdudewillson.create_soul_harvest.platform.neoforge.datagen.compat.ModdedMobTagCompat;
 import somdudewillson.create_soul_harvest.registry.ModTags;
 
 import java.util.concurrent.CompletableFuture;
@@ -67,14 +68,7 @@ public class ModEntityTypeTagProvider extends EntityTypeTagsProvider {
 				EntityType.ZOMBIE_HORSE,
 				EntityType.SKELETON_HORSE
 		)
-		.addOptional(ResourceLocation.fromNamespaceAndPath("friendsandfoes", "moobloom"))
-		.addOptional(ResourceLocation.fromNamespaceAndPath("friendsandfoes", "glare"))
-		.addOptional(ResourceLocation.withDefaultNamespace("armadillo"))
-		.addOptional(ResourceLocation.fromNamespaceAndPath("friendsandfoes", "copper_golem"))
-		.addOptional(ResourceLocation.fromNamespaceAndPath("friendsandfoes", "rascal"))
-		.addOptional(ResourceLocation.fromNamespaceAndPath("friendsandfoes", "crab"))
-		.addOptional(ResourceLocation.fromNamespaceAndPath("supplementaries", "red_merchant"))
-		.addOptional(ResourceLocation.fromNamespaceAndPath("friendsandfoes", "tuff_golem"));
+		.addOptional(ResourceLocation.withDefaultNamespace("armadillo"));
 
 		// T2 mobs
 		tag(ModTags.EntityTypes.T2_MOB).add(
@@ -112,8 +106,7 @@ public class ModEntityTypeTagProvider extends EntityTypeTagsProvider {
 				EntityType.PIGLIN
 		)
 		.addOptional(ResourceLocation.withDefaultNamespace("bogged"))
-		.addOptional(ResourceLocation.withDefaultNamespace("breeze"))
-		.addOptional(ResourceLocation.fromNamespaceAndPath("friendsandfoes", "mauler"));
+		.addOptional(ResourceLocation.withDefaultNamespace("breeze"));
 
 		// T3 mobs
 		tag(ModTags.EntityTypes.T3_MOB).add(
@@ -123,11 +116,7 @@ public class ModEntityTypeTagProvider extends EntityTypeTagsProvider {
 				EntityType.WARDEN,
 				EntityType.ENDER_DRAGON,
 				EntityType.GIANT
-		)
-		.addOptional(ResourceLocation.fromNamespaceAndPath("friendsandfoes", "illusioner"))
-		.addOptional(ResourceLocation.fromNamespaceAndPath("friendsandfoes", "iceologer"))
-		.addOptional(ResourceLocation.fromNamespaceAndPath("artifacts", "mimic"))
-		.addOptional(ResourceLocation.fromNamespaceAndPath("friendsandfoes", "wildfire"));
+		);
 
 		// Soul can be captured
 		tag(ModTags.EntityTypes.SOUL_CAN_BE_CAPTURED)
@@ -142,8 +131,7 @@ public class ModEntityTypeTagProvider extends EntityTypeTagsProvider {
 				EntityType.WARDEN,
 				EntityType.ENDER_DRAGON,
 				EntityType.GIANT
-		)
-		.addOptional(ResourceLocation.fromNamespaceAndPath("friendsandfoes", "wildfire"));
+		);
 
 		// Requires high kills
 		tag(ModTags.EntityTypes.REQUIRES_HIGH).add(
@@ -180,10 +168,8 @@ public class ModEntityTypeTagProvider extends EntityTypeTagsProvider {
 				EntityType.HUSK,
 				EntityType.PIGLIN
 		)
-		.addOptional(ResourceLocation.fromNamespaceAndPath("friendsandfoes", "illusioner"))
 		.addOptional(ResourceLocation.withDefaultNamespace("bogged"))
-		.addOptional(ResourceLocation.withDefaultNamespace("breeze"))
-		.addOptional(ResourceLocation.fromNamespaceAndPath("friendsandfoes", "mauler"));
+		.addOptional(ResourceLocation.withDefaultNamespace("breeze"));
 
 		// Requires medium kills
 		tag(ModTags.EntityTypes.REQUIRES_MEDIUM).add(
@@ -229,17 +215,7 @@ public class ModEntityTypeTagProvider extends EntityTypeTagsProvider {
 				EntityType.SKELETON_HORSE,
 				EntityType.EVOKER
 		)
-		.addOptional(ResourceLocation.fromNamespaceAndPath("friendsandfoes", "moobloom"))
-		.addOptional(ResourceLocation.fromNamespaceAndPath("friendsandfoes", "glare"))
-		.addOptional(ResourceLocation.withDefaultNamespace("armadillo"))
-		.addOptional(ResourceLocation.fromNamespaceAndPath("friendsandfoes", "copper_golem"))
-		.addOptional(ResourceLocation.fromNamespaceAndPath("friendsandfoes", "rascal"))
-		.addOptional(ResourceLocation.fromNamespaceAndPath("friendsandfoes", "crab"))
-		.addOptional(ResourceLocation.fromNamespaceAndPath("supplementaries", "red_merchant"))
-		.addOptional(ResourceLocation.fromNamespaceAndPath("friendsandfoes", "tuff_golem"))
-		.addOptional(ResourceLocation.fromNamespaceAndPath("friendsandfoes", "illusioner"))
-		.addOptional(ResourceLocation.fromNamespaceAndPath("friendsandfoes", "iceologer"))
-		.addOptional(ResourceLocation.fromNamespaceAndPath("artifacts", "mimic"));
+		.addOptional(ResourceLocation.withDefaultNamespace("armadillo"));
 		
 		// Forbidden entities
 		tag(ModTags.EntityTypes.SOUL_CAPTURE_FORBIDDEN);
@@ -256,13 +232,10 @@ public class ModEntityTypeTagProvider extends EntityTypeTagsProvider {
 				EntityType.WITHER,
 				EntityType.ENDER_DRAGON
 		)
-		.addTag(EntityTypeTags.SKELETONS)
-		.addOptional(ResourceLocation.fromNamespaceAndPath("friendsandfoes", "wildfire"))
-		.addOptional(ResourceLocation.fromNamespaceAndPath("friendsandfoes", "copper_golem"))
-		.addOptional(ResourceLocation.fromNamespaceAndPath("friendsandfoes", "tuff_golem"));
+		.addTag(EntityTypeTags.SKELETONS);
 
 		// Biocide immune entities
-		tag(ModTags.EntityTypes.CONTAGION_IMMUNE).add(
+		tag(ModTags.EntityTypes.BIOCIDE_IMMUNE).add(
 				EntityType.IRON_GOLEM,
 				EntityType.SNOW_GOLEM,
 				EntityType.BLAZE,
@@ -272,10 +245,14 @@ public class ModEntityTypeTagProvider extends EntityTypeTagsProvider {
 				EntityType.ENDER_DRAGON
 		)
 		.addTag(EntityTypeTags.SKELETONS)
-		.addTag(EntityTypeTags.ZOMBIES)
-		.addOptional(ResourceLocation.fromNamespaceAndPath("friendsandfoes", "wildfire"))
-		.addOptional(ResourceLocation.fromNamespaceAndPath("friendsandfoes", "copper_golem"))
-		.addOptional(ResourceLocation.fromNamespaceAndPath("friendsandfoes", "tuff_golem"));
+		.addTag(EntityTypeTags.ZOMBIES);
+
+		// Modded mob compatibility
+		ModdedMobTagCompat moddedMobCompat = new ModdedMobTagCompat();
+		moddedMobCompat.getAllTagEntries().forEach((tagKey, entities) -> {
+			IntrinsicTagAppender<EntityType<?>> builder = tag(tagKey);
+			entities.forEach(builder::addOptional);
+		});
 	}
 
 	@Override

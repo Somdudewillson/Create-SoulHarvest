@@ -33,10 +33,6 @@
     "minecraft:husk",
     "minecraft:piglin",
     {
-      "id": "friendsandfoes:illusioner",
-      "required": false
-    },
-    {
       "id": "minecraft:bogged",
       "required": false
     },
