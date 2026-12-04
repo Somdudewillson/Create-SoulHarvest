@@ -25,6 +25,7 @@ public class ModdedItemTagCompat {
 		registerArtifacts();
 		registerIceAndFire();
 		registerMowziesMobs();
+		registerAlexsCaves();
 	}
 
 	private void registerCreate() {
@@ -58,6 +59,17 @@ public class ModdedItemTagCompat {
 		mod.add("geomancer_robe", 		LOOT_TOKEN_ONLY);
 		mod.add("geomancer_sandals",	LOOT_TOKEN_ONLY);
 		mod.add("geomancer_belt", 		LOOT_TOKEN_ONLY);
+	}
+
+	private void registerAlexsCaves() {
+		ModItemRegistrar mod = forMod("alexscaves");
+		mod.add("tectonic_shard", STANDARD_GRIND_DROP_FORBIDDEN);
+		
+		mod.add("fissile_core", STANDARD_GRIND_DROP_FORBIDDEN);
+		
+		mod.add("immortal_embryo", LOOT_TOKEN_ONLY);
+		
+		mod.add("sweet_tooth", STANDARD_GRIND_DROP_FORBIDDEN);
 	}
 
 	public List<CompatEntry> getEntries(TagKey<Item> tag) {
