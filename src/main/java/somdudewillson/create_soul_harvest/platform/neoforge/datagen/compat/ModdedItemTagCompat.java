@@ -1,0 +1,82 @@
+package somdudewillson.create_soul_harvest.platform.neoforge.datagen.compat;
+
+//? neoforge {
+
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.tags.TagKey;
+import net.minecraft.world.item.Item;
+
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+
+import static somdudewillson.create_soul_harvest.registry.ModTags.Items.*;
+
+public class ModdedItemTagCompat {
+
+	public record CompatEntry(ResourceLocation id, boolean isTag) {}
+
+	private final Map<TagKey<Item>, List<CompatEntry>> tagEntries = new LinkedHashMap<>();
+
+	public ModdedItemTagCompat() {
+		registerCreate();
+		registerArtifacts();
+	}
+
+	private void registerCreate() {
+		ModItemRegistrar mod = forMod("create");
+		mod.add("cardboard",               BOOK_COVER_INGREDIENTS);
+		mod.add("copper_diving_helmet",    BIOCIDE_GAS_PROTECTION);
+		mod.add("netherite_diving_helmet", BIOCIDE_GAS_PROTECTION);
+	}
+
+	private void registerArtifacts() {
+		ModItemRegistrar mod = forMod("artifacts");
+		mod.addTag("artifacts", LOOT_TOKEN_ONLY);
+	}
+
+	public List<CompatEntry> getEntries(TagKey<Item> tag) {
+		return Collections.unmodifiableList(tagEntries.getOrDefault(tag, List.of()));
+	}
+
+	public Map<TagKey<Item>, List<CompatEntry>> getAllEntries() {
+		return Collections.unmodifiableMap(tagEntries);
+	}
+
+	private ModItemRegistrar forMod(String modId) {
+		return new ModItemRegistrar(modId);
+	}
+
+	private void register(ResourceLocation id, boolean isTag, TagKey<Item> tag) {
+		tagEntries.computeIfAbsent(tag, k -> new ArrayList<>()).add(new CompatEntry(id, isTag));
+	}
+
+	private final class ModItemRegistrar {
+		private final String modId;
+
+		private ModItemRegistrar(String modId) {
+			this.modId = modId;
+		}
+
+		/** Registers a modded item to one or more item tags. */
+		@SafeVarargs
+		private void add(String itemPath, TagKey<Item>... tags) {
+			ResourceLocation id = ResourceLocation.fromNamespaceAndPath(modId, itemPath);
+			for (TagKey<Item> tag : tags) {
+				register(id, false, tag);
+			}
+		}
+
+		/** Registers a modded item tag (e.g. #artifacts:artifacts) to one or more item tags. */
+		@SafeVarargs
+		private void addTag(String tagPath, TagKey<Item>... tags) {
+			ResourceLocation id = ResourceLocation.fromNamespaceAndPath(modId, tagPath);
+			for (TagKey<Item> tag : tags) {
+				register(id, true, tag);
+			}
+		}
+	}
+}
+//?}

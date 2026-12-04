@@ -13,6 +13,7 @@ import net.minecraft.data.tags.TagsProvider;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.tags.TagKey;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Block;
 import net.neoforged.neoforge.common.Tags;
@@ -20,6 +21,7 @@ import net.neoforged.neoforge.common.data.ExistingFileHelper;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import somdudewillson.create_soul_harvest.SoulHarvestMod;
+import somdudewillson.create_soul_harvest.platform.neoforge.datagen.compat.ModdedItemTagCompat;
 import somdudewillson.create_soul_harvest.registry.ModItems;
 import somdudewillson.create_soul_harvest.registry.ModTags;
 
@@ -105,13 +107,10 @@ public class ModItemTagProvider extends ItemTagsProvider {
 
 		// Book cover ingredients
 		tag(ModTags.Items.BOOK_COVER_INGREDIENTS)
-				.add(Items.LEATHER)
-				.addOptional(ResourceLocation.fromNamespaceAndPath("create", "cardboard"));
+				.add(Items.LEATHER);
 
 		// Biocide gas protection
-		tag(ModTags.Items.BIOCIDE_GAS_PROTECTION)
-				.addOptional(ResourceLocation.fromNamespaceAndPath("create", "copper_diving_helmet"))
-				.addOptional(ResourceLocation.fromNamespaceAndPath("create", "netherite_diving_helmet"));
+		tag(ModTags.Items.BIOCIDE_GAS_PROTECTION);
 		
 		// Soul Yield Enhancers
 		tag(ModTags.Items.ENHANCES_SOUL_YIELD)
@@ -124,8 +123,7 @@ public class ModItemTagProvider extends ItemTagsProvider {
 				.add(Items.NETHER_STAR)
 				.add(Items.SCULK_CATALYST)
 				.add(Items.DRAGON_EGG)
-				.add(Items.TOTEM_OF_UNDYING)
-				.addOptionalTag(ResourceLocation.fromNamespaceAndPath("artifacts", "artifacts"));
+				.add(Items.TOTEM_OF_UNDYING);
 		
 		tag(ModTags.Items.STANDARD_GRIND_DROP_FORBIDDEN)
 				.addTag(ModTags.Items.LOOT_TOKEN_ONLY)
@@ -248,6 +246,19 @@ public class ModItemTagProvider extends ItemTagsProvider {
 		
 		tag(ItemTags.WEAPON_ENCHANTABLE)
 			.add(ModItems.NECRONIUM_SCYTHE.get());
+
+		// Modded item compatibility
+		ModdedItemTagCompat moddedItemCompat = new ModdedItemTagCompat();
+		moddedItemCompat.getAllEntries().forEach((tagKey, entries) -> {
+			IntrinsicTagAppender<Item> builder = tag(tagKey);
+			for (ModdedItemTagCompat.CompatEntry entry : entries) {
+				if (entry.isTag()) {
+					builder.addOptionalTag(entry.id());
+				} else {
+					builder.addOptional(entry.id());
+				}
+			}
+		});
 	}
 
 	@Override
