@@ -23,6 +23,7 @@ public class ModdedItemTagCompat {
 	public ModdedItemTagCompat() {
 		registerCreate();
 		registerArtifacts();
+		registerIceAndFire();
 	}
 
 	private void registerCreate() {
@@ -35,6 +36,13 @@ public class ModdedItemTagCompat {
 	private void registerArtifacts() {
 		ModItemRegistrar mod = forMod("artifacts");
 		mod.addTag("artifacts", LOOT_TOKEN_ONLY);
+	}
+
+	private void registerIceAndFire() {
+		ModItemRegistrar mod = forMod("iceandfire");
+		mod.add("gorgon_head", STANDARD_GRIND_DROP_FORBIDDEN);
+		mod.add("cyclops_eye", LOOT_TOKEN_ONLY);
+		mod.add("hydra_heart", LOOT_TOKEN_ONLY);
 	}
 
 	public List<CompatEntry> getEntries(TagKey<Item> tag) {
