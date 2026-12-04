@@ -43,6 +43,46 @@
     {
       "id": "friendsandfoes:mauler",
       "required": false
+    },
+    {
+      "id": "iceandfire:myrmex_soldier",
+      "required": false
+    },
+    {
+      "id": "iceandfire:myrmex_sentinel",
+      "required": false
+    },
+    {
+      "id": "iceandfire:myrmex_royal",
+      "required": false
+    },
+    {
+      "id": "iceandfire:myrmex_queen",
+      "required": false
+    },
+    {
+      "id": "iceandfire:pixie",
+      "required": false
+    },
+    {
+      "id": "iceandfire:hippocampus",
+      "required": false
+    },
+    {
+      "id": "iceandfire:hippogryph",
+      "required": false
+    },
+    {
+      "id": "iceandfire:cockatrice",
+      "required": false
+    },
+    {
+      "id": "alexscaves:mine_guardian",
+      "required": false
+    },
+    {
+      "id": "alexscaves:gummy_bear",
+      "required": false
     }
   ]
 }

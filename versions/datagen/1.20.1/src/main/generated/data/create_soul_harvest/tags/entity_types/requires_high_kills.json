@@ -43,6 +43,26 @@
     {
       "id": "friendsandfoes:mauler",
       "required": false
+    },
+    {
+      "id": "iceandfire:myrmex_worker",
+      "required": false
+    },
+    {
+      "id": "iceandfire:myrmex_soldier",
+      "required": false
+    },
+    {
+      "id": "iceandfire:myrmex_sentinel",
+      "required": false
+    },
+    {
+      "id": "iceandfire:cockatrice",
+      "required": false
+    },
+    {
+      "id": "alexscaves:mine_guardian",
+      "required": false
     }
   ]
 }

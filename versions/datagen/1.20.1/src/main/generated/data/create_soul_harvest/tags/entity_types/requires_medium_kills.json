@@ -58,15 +58,15 @@
       "required": false
     },
     {
+      "id": "friendsandfoes:tuff_golem",
+      "required": false
+    },
+    {
       "id": "friendsandfoes:rascal",
       "required": false
     },
     {
       "id": "friendsandfoes:crab",
-      "required": false
-    },
-    {
-      "id": "friendsandfoes:tuff_golem",
       "required": false
     },
     {
@@ -83,6 +83,62 @@
     },
     {
       "id": "artifacts:mimic",
+      "required": false
+    },
+    {
+      "id": "iceandfire:myrmex_royal",
+      "required": false
+    },
+    {
+      "id": "iceandfire:myrmex_queen",
+      "required": false
+    },
+    {
+      "id": "iceandfire:pixie",
+      "required": false
+    },
+    {
+      "id": "iceandfire:hippocampus",
+      "required": false
+    },
+    {
+      "id": "iceandfire:hippogryph",
+      "required": false
+    },
+    {
+      "id": "iceandfire:cyclops",
+      "required": false
+    },
+    {
+      "id": "iceandfire:deathworm",
+      "required": false
+    },
+    {
+      "id": "iceandfire:sea_serpent",
+      "required": false
+    },
+    {
+      "id": "iceandfire:gorgon",
+      "required": false
+    },
+    {
+      "id": "iceandfire:fire_dragon",
+      "required": false
+    },
+    {
+      "id": "iceandfire:ice_dragon",
+      "required": false
+    },
+    {
+      "id": "iceandfire:lightning_dragon",
+      "required": false
+    },
+    {
+      "id": "alexscaves:raycat",
+      "required": false
+    },
+    {
+      "id": "alexscaves:gummy_bear",
       "required": false
     }
   ]

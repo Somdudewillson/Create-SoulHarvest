@@ -57,6 +57,10 @@
       "required": false
     },
     {
+      "id": "friendsandfoes:tuff_golem",
+      "required": false
+    },
+    {
       "id": "friendsandfoes:rascal",
       "required": false
     },
@@ -65,11 +69,15 @@
       "required": false
     },
     {
-      "id": "friendsandfoes:tuff_golem",
+      "id": "supplementaries:red_merchant",
       "required": false
     },
     {
-      "id": "supplementaries:red_merchant",
+      "id": "iceandfire:myrmex_worker",
+      "required": false
+    },
+    {
+      "id": "alexscaves:raycat",
       "required": false
     }
   ]
