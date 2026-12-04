@@ -24,6 +24,7 @@ public class ModdedMobTagCompat {
 		registerSupplementaries();
 		registerArtifacts();
 		registerIceAndFire();
+		registerMowziesMobs();
 	}
 
 	private void registerFriendsAndFoes() {
@@ -73,6 +74,14 @@ public class ModdedMobTagCompat {
 		mod.add("lightning_dragon",	T3_MOB, REQUIRES_MEDIUM, CONTAGION_IMMUNE, BIOCIDE_IMMUNE);
 		mod.add("hydra",			T3_MOB, REQUIRES_LOW, CONTAGION_IMMUNE, BIOCIDE_IMMUNE);
 		mod.add("dread_lich",		T3_MOB, REQUIRES_LOW, CONTAGION_IMMUNE, BIOCIDE_IMMUNE);
+	}
+
+	private void registerMowziesMobs() {
+		ModMobRegistrar mod = forMod("mowziesmobs");
+		mod.add("frostmaw",				T3_MOB, REQUIRES_LOW);
+		mod.add("umvuthi",				T3_MOB, REQUIRES_LOW);
+		mod.add("ferrous_wroughtnaut",	T3_MOB, REQUIRES_LOW, CONTAGION_IMMUNE, BIOCIDE_IMMUNE);
+		mod.add("sculptor",				T3_MOB, REQUIRES_LOW);
 	}
 
 	public List<ResourceLocation> getEntities(TagKey<EntityType<?>> tag) {
