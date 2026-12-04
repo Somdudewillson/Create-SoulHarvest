@@ -108,7 +108,26 @@ public class SoulDataManager {
 		return false;
 	}
 
-	@SuppressWarnings("unchecked")
+	public record HeuristicOpinions(float t1, float t2, float t3) {}
+
+	public static String determineTierSource(EntityType<?> entityType, ResourceLocation entityId) {
+		if (rawFullData.containsKey(entityId)) {
+			return "full_data";
+		}
+		List<PartialSoulData> partials = rawPartialData.get(entityId);
+		if (partials != null) {
+			for (PartialSoulData p : partials) {
+				if (p.tier().isPresent()) {
+					return "partial_data";
+				}
+			}
+		}
+		if (entityType.is(T1_MOB) || entityType.is(T2_MOB) || entityType.is(T3_MOB)) {
+			return "tag";
+		}
+		return "heuristic";
+	}
+
 	public static int determineTier(EntityType<?> entityType, ResourceLocation entityId, @Nullable ServerLevel level) {
 		List<PartialSoulData> partials = rawPartialData.get(entityId);
 		if (partials != null) {
@@ -126,15 +145,31 @@ public class SoulDataManager {
 		} else if (entityType.is(T3_MOB)) {
 			return 3;
 		}
-		
-		// --- Heuristic time! Values calibrated from vanilla mob properties.
-		if (entityType == EntityType.PLAYER) return 0;
-		if (!DefaultAttributes.hasSupplier(entityType)) return 0;
-		AttributeSupplier defaultAttributes = DefaultAttributes.getSupplier((EntityType<? extends LivingEntity>) entityType);
-		if (defaultAttributes == null) return 0;
-		
-		if (SoulHarvestConfig.SCANNING_HAS_EGG_ONLY.get() && SpawnEggItem.byId(entityType) == null) {
+
+		HeuristicOpinions opinions = computeHeuristicOpinions(entityType, entityId, level);
+		if (opinions == null) {
 			return 0;
+		}
+
+		float maxOpinion = Math.max(opinions.t1(), Math.max(opinions.t2(), opinions.t3()));
+		if (maxOpinion == opinions.t3() && opinions.t3() > 0.0f) return 3;
+		if (maxOpinion == opinions.t2() && opinions.t2() > 0.0f) return 2;
+		if (maxOpinion == opinions.t1() && opinions.t1() > 0.0f) return 1;
+
+		return 0;
+	}
+
+	@SuppressWarnings("unchecked")
+	@Nullable
+	public static HeuristicOpinions computeHeuristicOpinions(EntityType<?> entityType, ResourceLocation entityId, @Nullable ServerLevel level) {
+		// --- Heuristic time! Values calibrated from vanilla mob properties.
+		if (entityType == EntityType.PLAYER) return null;
+		if (!DefaultAttributes.hasSupplier(entityType)) return null;
+		AttributeSupplier defaultAttributes = DefaultAttributes.getSupplier((EntityType<? extends LivingEntity>) entityType);
+		if (defaultAttributes == null) return null;
+
+		if (SoulHarvestConfig.SCANNING_HAS_EGG_ONLY.get() && SpawnEggItem.byId(entityType) == null) {
+			return null;
 		}
 
 		boolean isMonster = false;
@@ -146,7 +181,7 @@ public class SoulDataManager {
 				entity = entityType.create(level);
 				if (entity != null) {
 					if (!(entity instanceof LivingEntity)) {
-						return 0;
+						return null;
 					}
 					isMonster = entity instanceof Monster;
 					isAnimal = entity instanceof Animal;
@@ -167,7 +202,7 @@ public class SoulDataManager {
 		double damage = defaultAttributes.hasAttribute(Attributes.ATTACK_DAMAGE)
 				? defaultAttributes.getBaseValue(Attributes.ATTACK_DAMAGE)
 				: 0.0;
-		
+
 		float opinionT1 = 1.431f;
 		float opinionT2 = -0.112f;
 		float opinionT3 = -1.724f;
@@ -188,14 +223,9 @@ public class SoulDataManager {
 		if (damage >= 5.0) { opinionT1 += -1.652f; opinionT2 += +0.485f; }
 		if (damage >= 20.0) { opinionT2 += -1.167f; opinionT3 += +0.989f; }
 		if ((entityType.getWidth() * entityType.getWidth() * entityType.getHeight()) >= 1.5f) { opinionT1 += -0.283f; }
-
-		float maxOpinion = Math.max(opinionT1, Math.max(opinionT2, opinionT3));
-		if (maxOpinion == opinionT3 && opinionT3 > 0.0f) return 3;
-		if (maxOpinion == opinionT2 && opinionT2 > 0.0f) return 2;
-		if (maxOpinion == opinionT1 && opinionT1 > 0.0f) return 1;
 		// ---
 
-		return 0;
+		return new HeuristicOpinions(opinionT1, opinionT2, opinionT3);
 	}
 
 	public static int determineProgressPerKill(EntityType<?> entityType, ResourceLocation entityId, int tier) {
