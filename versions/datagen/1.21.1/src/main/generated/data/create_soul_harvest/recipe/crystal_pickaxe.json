@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "N": {
+      "item": "create:brass_nugget"
+    },
+    "S": {
+      "item": "create_soul_harvest:soul_shard"
+    }
+  },
+  "pattern": [
+    "SSS",
+    " N ",
+    " N "
+  ],
+  "result": {
+    "count": 1,
+    "id": "create_soul_harvest:crystal_pickaxe"
+  }
+}

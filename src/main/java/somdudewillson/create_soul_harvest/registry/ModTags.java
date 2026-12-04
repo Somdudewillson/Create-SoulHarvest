@@ -30,6 +30,7 @@ public final class ModTags {
 
 		public static final TagKey<Block> SOUL_BUD_BLOCKS = modTag("soul_bud_blocks");
 		public static final TagKey<Block> SOUL_BUD_GROWTH_BLOCKS = modTag("soul_bud_growth_blocks");
+		public static final TagKey<Block> CRYSTAL_BLOCKS = modTag("crystal_blocks");
 		public static final TagKey<Block> FAN_PROCESSING_CATALYSTS_SOUL_INFUSION = modTag("fan_processing_catalysts/soul_infusion");
 
 		public static final TagKey<Block> PLANETOID_DEEPSLATE_ORES_COMMON = modTag("planetoid_deepslate_ores_common");

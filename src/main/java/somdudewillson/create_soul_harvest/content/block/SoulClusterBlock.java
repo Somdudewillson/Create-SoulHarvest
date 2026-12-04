@@ -8,6 +8,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.block.state.BlockState;
 
+import somdudewillson.create_soul_harvest.content.item.CrystalPickaxeItem;
 import somdudewillson.create_soul_harvest.registry.ModBlocks;
 
 //? >= 1.21 {
@@ -54,7 +55,7 @@ public class SoulClusterBlock extends SoulBudBlock {
 		//?} else {
 		/*hasSilkTouch = tool != null && tool.getEnchantmentLevel(Enchantments.SILK_TOUCH) > 0;
 		*///?}
-		if (hasSilkTouch) return;
+		if (hasSilkTouch || CrystalPickaxeItem.hasCrystalSilkTouch(tool, state)) return;
 
 		Direction growthSide = state.getValue(FACING);
 		if (SoulBudHelper.isValidGrowthBlock(level, supportingPos, growthSide)) {

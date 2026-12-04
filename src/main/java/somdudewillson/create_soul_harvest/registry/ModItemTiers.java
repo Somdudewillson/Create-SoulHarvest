@@ -22,6 +22,18 @@ public enum ModItemTiers implements Tier {
 		3.0F,
 		15,
 		() -> Ingredient.of(ModItems.NECRONIUM_INGOT.get())
+	),
+	SOUL_CRYSTAL(
+		//? >= 1.21 {
+		BlockTags.INCORRECT_FOR_STONE_TOOL,
+		//?} else {
+		/*1,
+		*///?}
+		320,
+		4.0F,
+		1.0F,
+		0,
+		() -> Ingredient.of(ModItems.SOUL_SHARD.get())
 	);
 
 	//? >= 1.21 {

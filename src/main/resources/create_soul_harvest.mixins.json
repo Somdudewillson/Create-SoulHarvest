@@ -10,8 +10,10 @@
   },
   "mixins": [
     "BlockHelperMixin",
+    "BlockMixin",
     "BiomeManagerMixin",
-    "BaseSpawnerMixin"
+    "BaseSpawnerMixin",
+    "ServerPlayerGameModeMixin"
   ],
   "client": [
     "client.SequencedAssemblyCategoryMixin",

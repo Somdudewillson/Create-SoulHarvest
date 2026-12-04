@@ -26,6 +26,8 @@ public class ModItemModelProvider extends ItemModelProvider {
 				.texture("layer0", modLoc("item/wither_slurry_bucket"));
 		withExistingParent("necronium_scythe", "item/handheld")
 				.texture("layer0", modLoc("item/necronium_scythe"));
+		withExistingParent("crystal_pickaxe", "item/handheld")
+				.texture("layer0", modLoc("item/crystal_pickaxe"));
 
 		// Flat block items using block/ textures
 		withExistingParent("soul_bud_small", "item/generated").texture("layer0", modLoc("block/soul_bud_small"));

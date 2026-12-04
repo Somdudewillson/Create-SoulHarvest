@@ -17,5 +17,6 @@ public class SoulHarvestGameEvents {
 		eventBus.register(SoulHarvestDataEvents.class);
 		eventBus.register(NecroniumDecayEvents.class);
 		eventBus.register(AbsoluteIceEvents.class);
+		eventBus.register(CrystalPickaxeEvents.class);
 	}
 }

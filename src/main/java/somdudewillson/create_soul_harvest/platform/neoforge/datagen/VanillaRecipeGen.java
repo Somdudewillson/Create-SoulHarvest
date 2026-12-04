@@ -244,6 +244,15 @@ public final class VanillaRecipeGen {
 				.requires(ModBlocks.SOUL_CRYSTAL_BLOCK.get())
 				.unlockedBy("has_soul_crystal_block", has(ModBlocks.SOUL_CRYSTAL_BLOCK.get()))
 				.save(recipeOutput, SoulHarvestMod.id("soul_crystal_block_uncraft"));
+
+		ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, ModItems.CRYSTAL_PICKAXE.get())
+				.pattern("SSS")
+				.pattern(" N ")
+				.pattern(" N ")
+				.define('S', ModItems.SOUL_SHARD.get())
+				.define('N', AllItems.BRASS_NUGGET.get())
+				.unlockedBy("has_soul_shard", has(ModItems.SOUL_SHARD.get()))
+				.save(recipeOutput, SoulHarvestMod.id("crystal_pickaxe"));
 	}
 
 	public static void registerSoulDepositSeedRecipes(RecipeOutput recipeOutput) {

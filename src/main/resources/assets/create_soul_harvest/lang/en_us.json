@@ -75,6 +75,7 @@
   "item.create_soul_harvest.necronium_charm": "Necronium Charm",
   "item.create_soul_harvest.necronium_scythe": "Necronium Scythe",
   "tooltip.create_soul_harvest.necronium_scythe.wither_damage": " +2 Wither Damage",
+  "item.create_soul_harvest.crystal_pickaxe": "Crystal Pickaxe",
   
   "item.create_soul_harvest.polyclay": "Polyclay",
   "item.create_soul_harvest.polyclay_attuned_incomplete": "Semituned Polyclay",
@@ -166,6 +167,7 @@
   "tag.block.create_soul_harvest.biocide_medium_consume": "Biocide Medium Consumption Blocks",
   "tag.block.create_soul_harvest.biocide_high_consume": "Biocide High Consumption Blocks",
   "tag.block.create_soul_harvest.soul_bud_growth_blocks": "Soul Bud Growth Blocks",
+  "tag.block.create_soul_harvest.crystal_blocks": "Crystal Blocks",
   "tag.block.create_soul_harvest.fan_processing_catalysts.soul_infusion": "Soul Infusion Catalysts",
   "tag.block.create_soul_harvest.fan_processing_catalysts/soul_infusion": "Soul Infusion Catalysts",
 
@@ -193,6 +195,7 @@
   "tag.create_soul_harvest.biocide_medium_consume": "Biocide Medium Consumption Blocks",
   "tag.create_soul_harvest.biocide_high_consume": "Biocide High Consumption Blocks",
   "tag.create_soul_harvest.soul_bud_growth_blocks": "Soul Bud Growth Blocks",
+  "tag.create_soul_harvest.crystal_blocks": "Crystal Blocks",
   "tag.create_soul_harvest.fan_processing_catalysts.soul_infusion": "Soul Infusion Catalysts",
   "tag.create_soul_harvest.fan_processing_catalysts/soul_infusion": "Soul Infusion Catalysts",
   "tag.create_soul_harvest.t1_mob": "Tier 1 Mobs",
@@ -348,6 +351,10 @@
   "item.create_soul_harvest.necronium_scythe.tooltip.behaviour1": "Strikes with a sweeping attack dealing _7_ damage plus _2_ _Wither_ damage.",
   "item.create_soul_harvest.necronium_scythe.tooltip.condition2": "When harvesting souls",
   "item.create_soul_harvest.necronium_scythe.tooltip.behaviour2": "Increases _soul_ _yield_ captured into soul books by _50%%_.",
+
+  "item.create_soul_harvest.crystal_pickaxe.tooltip.summary": "A delicate pickaxe forged from _Soul Crystals_ and _Brass_. Comes infused with _Mending_, but cannot be _enchanted_.",
+  "item.create_soul_harvest.crystal_pickaxe.tooltip.condition1": "When mining crystal blocks",
+  "item.create_soul_harvest.crystal_pickaxe.tooltip.behaviour1": "Mines at _Diamond_ speed and tier, harvesting _glass_, _glowstone_, _growing soul crystals_, and other _crystal blocks_ intact as if enchanted with _Silk Touch_.",
   
 
   "create_soul_harvest.gui.goggles.midas_core": "Midas Core:",

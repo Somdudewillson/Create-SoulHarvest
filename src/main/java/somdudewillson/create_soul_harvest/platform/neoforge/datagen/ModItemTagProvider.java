@@ -247,6 +247,9 @@ public class ModItemTagProvider extends ItemTagsProvider {
 		tag(ItemTags.WEAPON_ENCHANTABLE)
 			.add(ModItems.NECRONIUM_SCYTHE.get());
 
+		tag(ItemTags.PICKAXES)
+			.add(ModItems.CRYSTAL_PICKAXE.get());
+
 		// Modded item compatibility
 		ModdedItemTagCompat moddedItemCompat = new ModdedItemTagCompat();
 		moddedItemCompat.getAllEntries().forEach((tagKey, entries) -> {

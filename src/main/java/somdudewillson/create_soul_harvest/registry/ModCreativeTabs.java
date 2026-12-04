@@ -22,6 +22,7 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import somdudewillson.create_soul_harvest.SoulHarvestMod;
 import somdudewillson.create_soul_harvest.config.graph.ModDependencyGraph;
+import somdudewillson.create_soul_harvest.content.item.CrystalPickaxeItem;
 import somdudewillson.create_soul_harvest.content.item.ExperienceDropAttunedItem;
 import somdudewillson.create_soul_harvest.content.item.LootTokenItem;
 import somdudewillson.create_soul_harvest.content.item.PolyclayAttunedItem;
@@ -49,7 +50,11 @@ public class ModCreativeTabs {
 					.displayItems((parameters, output) -> {
 						MAIN_TAB_ITEMS.forEach(holder -> {
 							if (isItemReachable(holder.getId())) {
-								output.accept(holder.get());
+								if (holder.get() instanceof CrystalPickaxeItem) {
+									output.accept(CrystalPickaxeItem.createWithMending(parameters.holders()));
+								} else {
+									output.accept(holder.get());
+								}
 							}
 						});
 					})
