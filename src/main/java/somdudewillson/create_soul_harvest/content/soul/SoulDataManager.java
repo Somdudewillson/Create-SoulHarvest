@@ -7,33 +7,21 @@ import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.MobCategory;
-import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
-import net.minecraft.world.entity.ai.attributes.Attributes;
-import net.minecraft.world.entity.ai.attributes.DefaultAttributes;
-import net.minecraft.world.entity.animal.Animal;
-import net.minecraft.world.entity.monster.Enemy;
-import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.monster.Slime;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.SpawnEggItem;
 import net.minecraft.world.level.storage.loot.LootParams;
 import somdudewillson.create_soul_harvest.SoulHarvestMod;
-import somdudewillson.create_soul_harvest.config.SoulHarvestConfig;
 import somdudewillson.create_soul_harvest.content.event.SoulHarvestDataEvents;
 import somdudewillson.create_soul_harvest.content.recipe.RecipeSoulTracker;
 import somdudewillson.create_soul_harvest.content.recipe.grinding.MobGrindingDynamicData;
+import somdudewillson.create_soul_harvest.content.soul.SoulHeuristics.HeuristicOpinions;
 import somdudewillson.create_soul_harvest.content.soul.sampling.DropSamplingPass;
 import somdudewillson.create_soul_harvest.content.soul.sampling.PlayerKillDropSamplingPass;
 import somdudewillson.create_soul_harvest.content.soul.sampling.StandardDropSamplingPass;
 
 //? >= 1.21 {
 import net.minecraft.resources.ResourceKey;
-import net.neoforged.neoforge.common.Tags;
-//?} forge {
-/*import net.minecraftforge.common.Tags;
-*///?}
+//?}
 
 import java.util.*;
 import java.util.concurrent.ConcurrentHashMap;
@@ -108,8 +96,6 @@ public class SoulDataManager {
 		return false;
 	}
 
-	public record HeuristicOpinions(float t1, float t2, float t3) {}
-
 	public static String determineTierSource(EntityType<?> entityType, ResourceLocation entityId) {
 		if (rawFullData.containsKey(entityId)) {
 			return "full_data";
@@ -146,7 +132,7 @@ public class SoulDataManager {
 			return 3;
 		}
 
-		HeuristicOpinions opinions = computeHeuristicOpinions(entityType, entityId, level);
+		HeuristicOpinions opinions = SoulHeuristics.computeHeuristicOpinions(entityType, entityId, level);
 		if (opinions == null) {
 			return 0;
 		}
@@ -157,75 +143,6 @@ public class SoulDataManager {
 		if (maxOpinion == opinions.t1() && opinions.t1() > 0.0f) return 1;
 
 		return 0;
-	}
-
-	@SuppressWarnings("unchecked")
-	@Nullable
-	public static HeuristicOpinions computeHeuristicOpinions(EntityType<?> entityType, ResourceLocation entityId, @Nullable ServerLevel level) {
-		// --- Heuristic time! Values calibrated from vanilla mob properties.
-		if (entityType == EntityType.PLAYER) return null;
-		if (!DefaultAttributes.hasSupplier(entityType)) return null;
-		AttributeSupplier defaultAttributes = DefaultAttributes.getSupplier((EntityType<? extends LivingEntity>) entityType);
-		if (defaultAttributes == null) return null;
-
-		if (SoulHarvestConfig.SCANNING_HAS_EGG_ONLY.get() && SpawnEggItem.byId(entityType) == null) {
-			return null;
-		}
-
-		boolean isMonster = false;
-		boolean isAnimal = false;
-		boolean isEnemy = false;
-		if (level != null) {
-			Entity entity = null;
-			try {
-				entity = entityType.create(level);
-				if (entity != null) {
-					if (!(entity instanceof LivingEntity)) {
-						return null;
-					}
-					isMonster = entity instanceof Monster;
-					isAnimal = entity instanceof Animal;
-					isEnemy = entity instanceof Enemy;
-				}
-			} catch (Exception e) {
-				SoulHarvestMod.LOGGER.debug("Failed to instantiate entity {} for tier heuristic: {}", entityId, e.getMessage());
-			} finally {
-				if (entity != null) {
-					entity.discard();
-				}
-			}
-		}
-
-		double health = defaultAttributes.hasAttribute(Attributes.MAX_HEALTH)
-				? defaultAttributes.getBaseValue(Attributes.MAX_HEALTH)
-				: 0.0;
-		double damage = defaultAttributes.hasAttribute(Attributes.ATTACK_DAMAGE)
-				? defaultAttributes.getBaseValue(Attributes.ATTACK_DAMAGE)
-				: 0.0;
-
-		float opinionT1 = 1.431f;
-		float opinionT2 = -0.112f;
-		float opinionT3 = -1.724f;
-		if (entityType.getCategory().isFriendly()) { opinionT1 += +1.717f; opinionT2 += -0.672f; opinionT3 += -1.036f; }
-		if (entityType.getCategory() == MobCategory.MONSTER) { opinionT1 += -1.694f; opinionT2 += +0.522f; }
-		if (entityType.getCategory() == MobCategory.AXOLOTLS || entityType.getCategory() == MobCategory.UNDERGROUND_WATER_CREATURE || entityType.getCategory() == MobCategory.WATER_CREATURE || entityType.getCategory() == MobCategory.WATER_AMBIENT) { opinionT2 += -0.013f; }
-		if (isMonster) { opinionT1 += -0.086f; opinionT3 += +0.016f; }
-		if (isAnimal) { opinionT1 += +0.813f; }
-		if (isEnemy) { opinionT1 += -1.403f; opinionT2 += +0.379f; }
-		if (entityType.is(Tags.EntityTypes.BOSSES)) { opinionT2 += -1.873f; opinionT3 += +1.542f; }
-		if (entityType.fireImmune()) { opinionT1 += -0.011f; }
-		if (defaultAttributes.hasAttribute(Attributes.ATTACK_DAMAGE)) { opinionT1 += -0.513f; opinionT2 += +0.409f; }
-		if (defaultAttributes.hasAttribute(Attributes.KNOCKBACK_RESISTANCE) && defaultAttributes.getBaseValue(Attributes.KNOCKBACK_RESISTANCE) > 0) { opinionT2 += +0.879f; }
-		if (health >= 15.0) { opinionT1 += -0.248f; }
-		if (health >= 20.0) { opinionT1 += -0.465f; }
-		if (health >= 50.0) { opinionT3 += +1.365f; }
-		if (health >= 100.0) { opinionT1 += -0.014f; opinionT3 += +0.428f; }
-		if (damage >= 5.0) { opinionT1 += -1.652f; opinionT2 += +0.485f; }
-		if (damage >= 20.0) { opinionT2 += -1.167f; opinionT3 += +0.989f; }
-		if ((entityType.getWidth() * entityType.getWidth() * entityType.getHeight()) >= 1.5f) { opinionT1 += -0.283f; }
-		// ---
-
-		return new HeuristicOpinions(opinionT1, opinionT2, opinionT3);
 	}
 
 	public static int determineProgressPerKill(EntityType<?> entityType, ResourceLocation entityId, int tier) {

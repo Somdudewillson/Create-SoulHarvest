@@ -39,6 +39,7 @@ import org.jetbrains.annotations.Nullable;
 import somdudewillson.create_soul_harvest.SoulHarvestMod;
 import somdudewillson.create_soul_harvest.content.soul.SoulData;
 import somdudewillson.create_soul_harvest.content.soul.SoulDataManager;
+import somdudewillson.create_soul_harvest.content.soul.SoulHeuristics;
 import somdudewillson.create_soul_harvest.registry.ModTags;
 
 //? >= 1.21 {
@@ -212,7 +213,7 @@ public final class MobDataDumper {
 		obj.addProperty("xp", soulData.xp());
 		obj.addProperty("has_spawn_egg", SpawnEggItem.byId(entityType) != null);
 
-		SoulDataManager.HeuristicOpinions opinions = SoulDataManager.computeHeuristicOpinions(entityType, entityId, level);
+		SoulHeuristics.HeuristicOpinions opinions = SoulHeuristics.computeHeuristicOpinions(entityType, entityId, level);
 		if (opinions != null) {
 			JsonObject opObj = new JsonObject();
 			opObj.addProperty("tier_1", opinions.t1());
