@@ -2,16 +2,21 @@ package somdudewillson.create_soul_harvest.platform.forge;
 
 //? forge {
 
-/*import somdudewillson.create_soul_harvest.SoulHarvestMod;
+/*import net.createmod.catnip.config.ui.BaseConfigScreen;
+import somdudewillson.create_soul_harvest.SoulHarvestMod;
+import somdudewillson.create_soul_harvest.client.SoulDataClientHelper;
 import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.client.ConfigScreenHandler;
 import net.minecraftforge.client.event.ClientPlayerNetworkEvent;
 import net.minecraftforge.client.event.RegisterClientCommandsEvent;
 import net.minecraftforge.client.event.RegisterClientReloadListenersEvent;
 import net.minecraftforge.client.event.RegisterParticleProvidersEvent;
 import net.minecraftforge.client.gui.overlay.VanillaGuiOverlay;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.fml.ModLoadingContext;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
+import net.minecraftforge.fml.event.lifecycle.FMLLoadCompleteEvent;
 import somdudewillson.create_soul_harvest.client.overlay.BiocideGasOverlay;
 import somdudewillson.create_soul_harvest.client.particle.CapturedSoulParticle;
 import somdudewillson.create_soul_harvest.client.particle.InfuseSoulFireParticle;
@@ -49,6 +54,14 @@ public class ForgeClientEventSubscriber {
 	@SubscribeEvent
 	public static void onClientSetup(final FMLClientSetupEvent event) {
 		SoulHarvestMod.onInitializeClient();
+	}
+
+	@SubscribeEvent
+	public static void onLoadComplete(final FMLLoadCompleteEvent event) {
+		ModLoadingContext.get().registerExtensionPoint(
+				ConfigScreenHandler.ConfigScreenFactory.class,
+				() -> new ConfigScreenHandler.ConfigScreenFactory((mc, previousScreen) -> new BaseConfigScreen(previousScreen, SoulHarvestMod.MOD_ID))
+		);
 	}
 
 	@SubscribeEvent
@@ -133,6 +146,11 @@ public class ForgeClientEventSubscriber {
 		@SubscribeEvent
 		public static void onClientLoggingIn(ClientPlayerNetworkEvent.LoggingIn event) {
 			MobPatternTextureManager.checkOnWorldJoin();
+		}
+
+		@SubscribeEvent
+		public static void onClientLoggingOut(ClientPlayerNetworkEvent.LoggingOut event) {
+			SoulDataClientHelper.onClientLoggingOut(event.getConnection());
 		}
 	}
 }

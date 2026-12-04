@@ -14,6 +14,7 @@ import somdudewillson.create_soul_harvest.config.graph.ModDependencyGraph;
 import somdudewillson.create_soul_harvest.content.event.SoulHarvestGameEvents;
 import somdudewillson.create_soul_harvest.content.recipe.grinding.MobGrindingPackFinder;
 import somdudewillson.create_soul_harvest.content.recipe.mulching.MulchPackFinder;
+import somdudewillson.create_soul_harvest.network.ModNetworking;
 import somdudewillson.create_soul_harvest.registry.*;
 
 @Mod(SoulHarvestMod.MOD_ID)
@@ -40,6 +41,7 @@ public class NeoforgeEntrypoint {
 		ModEntityTypes.ENTITY_TYPES.register(modBus);
 
 		modBus.addListener(NeoforgeEntrypoint::onCommonSetup);
+		modBus.addListener(ModNetworking::registerPayloads);
 
 		MulchPackFinder.register(modBus);
 		MobGrindingPackFinder.register(modBus);

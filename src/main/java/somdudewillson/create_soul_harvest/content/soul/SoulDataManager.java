@@ -364,7 +364,7 @@ public class SoulDataManager {
 				MobGrindingDynamicData.invalidateCache();
 				MobGrindingDynamicData.updateRecipeManager(server);
 				MobGrindingDynamicData.updateLootTables(server);
-				SoulHarvestDataEvents.onSoulDataUpdated();
+				SoulHarvestDataEvents.onSoulDataUpdated(server);
 				samplingChanged = false;
 			}
 		}
@@ -538,6 +538,15 @@ public class SoulDataManager {
 
 	public static Map<ResourceLocation, SoulData> getKnownSoulData() {
 		return Collections.unmodifiableMap(resolvedData);
+	}
+
+	public static synchronized void applySyncedData(Map<ResourceLocation, SoulData> syncedData) {
+		resolvedData.clear();
+		if (syncedData != null) {
+			resolvedData.putAll(syncedData);
+		}
+		dataVersion++;
+		SoulHarvestMod.LOGGER.info("Synced soul data for {} entities from server", resolvedData.size());
 	}
 
 	public static void clear() {

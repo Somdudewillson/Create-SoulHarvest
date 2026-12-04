@@ -10,9 +10,11 @@ import java.util.stream.Collectors;
 import javax.annotation.ParametersAreNonnullByDefault;
 import mezz.jei.api.IModPlugin;
 import mezz.jei.api.JeiPlugin;
+import mezz.jei.api.recipe.IRecipeManager;
 import mezz.jei.api.registration.IRecipeCatalystRegistration;
 import mezz.jei.api.registration.IRecipeCategoryRegistration;
 import mezz.jei.api.registration.IRecipeRegistration;
+import mezz.jei.api.runtime.IJeiRuntime;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientPacketListener;
 import net.minecraft.core.HolderLookup;
@@ -70,10 +72,26 @@ public class SoulHarvestJEI implements IModPlugin {
 
 	public static final int LOOT_TOKEN_PAGE_SIZE = 16;
 
+	private static volatile IJeiRuntime jeiRuntime;
+	private static List<LootTokenJeiRecipe> lastRegisteredTokenRecipes = Collections.emptyList();
+	private static List<SoulBookJeiRecipe> lastRegisteredSoulBookRecipes = Collections.emptyList();
+
 	private FanSoulInfusionCategory category;
 	private LootTokenCategory lootTokenCategory;
 	private MidasFluidBoostCategory midasFluidBoostCategory;
 	private SoulBookCategory soulBookCategory;
+
+	@Override
+	public void onRuntimeAvailable(IJeiRuntime runtime) {
+		jeiRuntime = runtime;
+	}
+
+	@Override
+	public void onRuntimeUnavailable() {
+		jeiRuntime = null;
+		lastRegisteredTokenRecipes = Collections.emptyList();
+		lastRegisteredSoulBookRecipes = Collections.emptyList();
+	}
 
 	@Override
 	public ResourceLocation getPluginUid() {
@@ -141,11 +159,13 @@ public class SoulHarvestJEI implements IModPlugin {
 		Map<ResourceLocation, SoulData> knownSouls = SoulDataManager.getKnownSoulData();
 
 		List<LootTokenJeiRecipe> tokenRecipes = buildLootTokenRecipes(knownSouls, registries, LOOT_TOKEN_PAGE_SIZE);
+		lastRegisteredTokenRecipes = tokenRecipes;
 		if (!tokenRecipes.isEmpty()) {
 			registration.addRecipes(LootTokenCategory.TYPE, tokenRecipes);
 		}
 
 		List<SoulBookJeiRecipe> soulBookRecipes = buildSoulBookRecipes(knownSouls, registries);
+		lastRegisteredSoulBookRecipes = soulBookRecipes;
 		if (!soulBookRecipes.isEmpty()) {
 			registration.addRecipes(SoulBookCategory.TYPE, soulBookRecipes);
 		}
@@ -315,5 +335,41 @@ public class SoulHarvestJEI implements IModPlugin {
 		registration.addRecipeCatalyst(new ItemStack(ModItems.SOUL_BOOK_SIMPLE.get()), SoulBookCategory.TYPE);
 		registration.addRecipeCatalyst(new ItemStack(ModItems.SOUL_BOOK_STANDARD.get()), SoulBookCategory.TYPE);
 		registration.addRecipeCatalyst(new ItemStack(ModItems.SOUL_BOOK_SUPERIOR.get()), SoulBookCategory.TYPE);
+	}
+
+	public static void refreshDynamicRecipes() {
+		if (jeiRuntime == null) {
+			return;
+		}
+
+		Minecraft.getInstance().execute(() -> {
+			if (jeiRuntime == null) {
+				return;
+			}
+			IRecipeManager recipeManager = jeiRuntime.getRecipeManager();
+			if (!lastRegisteredTokenRecipes.isEmpty()) {
+				recipeManager.hideRecipes(LootTokenCategory.TYPE, lastRegisteredTokenRecipes);
+			}
+			if (!lastRegisteredSoulBookRecipes.isEmpty()) {
+				recipeManager.hideRecipes(SoulBookCategory.TYPE, lastRegisteredSoulBookRecipes);
+			}
+
+			HolderLookup.Provider registries = Minecraft.getInstance().level != null
+					? Minecraft.getInstance().level.registryAccess()
+					: null;
+			Map<ResourceLocation, SoulData> knownSouls = SoulDataManager.getKnownSoulData();
+
+			List<LootTokenJeiRecipe> tokenRecipes = buildLootTokenRecipes(knownSouls, registries, LOOT_TOKEN_PAGE_SIZE);
+			if (!tokenRecipes.isEmpty()) {
+				recipeManager.addRecipes(LootTokenCategory.TYPE, tokenRecipes);
+			}
+			lastRegisteredTokenRecipes = tokenRecipes;
+
+			List<SoulBookJeiRecipe> soulBookRecipes = buildSoulBookRecipes(knownSouls, registries);
+			if (!soulBookRecipes.isEmpty()) {
+				recipeManager.addRecipes(SoulBookCategory.TYPE, soulBookRecipes);
+			}
+			lastRegisteredSoulBookRecipes = soulBookRecipes;
+		});
 	}
 }

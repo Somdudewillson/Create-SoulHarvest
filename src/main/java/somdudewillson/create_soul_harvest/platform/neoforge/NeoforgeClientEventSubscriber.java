@@ -14,6 +14,7 @@ import net.neoforged.neoforge.client.event.RegisterClientReloadListenersEvent;
 import net.neoforged.neoforge.client.gui.IConfigScreenFactory;
 import net.neoforged.neoforge.client.gui.VanillaGuiLayers;
 import somdudewillson.create_soul_harvest.SoulHarvestMod;
+import somdudewillson.create_soul_harvest.client.SoulDataClientHelper;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
@@ -148,6 +149,11 @@ public class NeoforgeClientEventSubscriber {
 		@SubscribeEvent
 		public static void onClientLoggingIn(ClientPlayerNetworkEvent.LoggingIn event) {
 			MobPatternTextureManager.checkOnWorldJoin();
+		}
+
+		@SubscribeEvent
+		public static void onClientLoggingOut(ClientPlayerNetworkEvent.LoggingOut event) {
+			SoulDataClientHelper.onClientLoggingOut(event.getConnection());
 		}
 	}
 }

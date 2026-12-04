@@ -20,6 +20,7 @@ public class SoulHarvestJeiHelper {
 		private static void refresh() {
 			try {
 				CreateSoulHarvestJeiPlugin.refreshSoulBooksInJei();
+				SoulHarvestJEI.refreshDynamicRecipes();
 			} catch (Throwable ignored) {
 			}
 		}
