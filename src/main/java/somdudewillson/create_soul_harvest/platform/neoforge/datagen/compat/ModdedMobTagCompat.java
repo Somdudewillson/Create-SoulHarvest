@@ -25,6 +25,7 @@ public class ModdedMobTagCompat {
 		registerArtifacts();
 		registerIceAndFire();
 		registerMowziesMobs();
+		registerAlexsCaves();
 	}
 
 	private void registerFriendsAndFoes() {
@@ -82,6 +83,27 @@ public class ModdedMobTagCompat {
 		mod.add("umvuthi",				T3_MOB, REQUIRES_LOW);
 		mod.add("ferrous_wroughtnaut",	T3_MOB, REQUIRES_LOW, CONTAGION_IMMUNE, BIOCIDE_IMMUNE);
 		mod.add("sculptor",				T3_MOB, REQUIRES_LOW);
+	}
+
+	private void registerAlexsCaves() {
+		ModMobRegistrar mod = forMod("alexscaves");
+		mod.inanimate("boundroid_winch");
+		mod.addTags("teletor", 		CONTAGION_IMMUNE, BIOCIDE_IMMUNE);
+		mod.addTags("magnetron", 	CONTAGION_IMMUNE, BIOCIDE_IMMUNE);
+		mod.addTags("boundroid", 	CONTAGION_IMMUNE, BIOCIDE_IMMUNE);
+		mod.addTags("ferrouslime", 	CONTAGION_IMMUNE, BIOCIDE_IMMUNE);
+		mod.addTags("notor", 		CONTAGION_IMMUNE, BIOCIDE_IMMUNE);
+		
+		mod.add("raycat",			T1_MOB, REQUIRES_MEDIUM);
+		mod.add("tremorzilla",		T3_MOB, REQUIRES_LOW, CONTAGION_IMMUNE, BIOCIDE_IMMUNE);
+		
+		mod.add("hullbreaker",		T3_MOB, REQUIRES_LOW);
+		mod.add("mine_guardian",	T2_MOB, REQUIRES_HIGH, CONTAGION_IMMUNE, BIOCIDE_IMMUNE);
+		
+		mod.add("forsaken",			T3_MOB, REQUIRES_LOW);
+		
+		mod.add("gum_worm",			T3_MOB, REQUIRES_LOW);
+		mod.add("gummy_bear",		T2_MOB, REQUIRES_MEDIUM);
 	}
 
 	public List<ResourceLocation> getEntities(TagKey<EntityType<?>> tag) {
