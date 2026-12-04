@@ -2,6 +2,22 @@
   "values": [
     "#create_soul_harvest:loot_token_only",
     "#create_soul_harvest:grind_drop_forbidden",
-    "#minecraft:trim_templates"
+    "#minecraft:trim_templates",
+    {
+      "id": "iceandfire:gorgon_head",
+      "required": false
+    },
+    {
+      "id": "alexscaves:tectonic_shard",
+      "required": false
+    },
+    {
+      "id": "alexscaves:fissile_core",
+      "required": false
+    },
+    {
+      "id": "alexscaves:sweet_tooth",
+      "required": false
+    }
   ]
 }

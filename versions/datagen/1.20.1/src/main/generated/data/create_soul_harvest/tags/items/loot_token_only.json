@@ -7,6 +7,54 @@
     {
       "id": "#artifacts:artifacts",
       "required": false
+    },
+    {
+      "id": "iceandfire:cyclops_eye",
+      "required": false
+    },
+    {
+      "id": "iceandfire:hydra_heart",
+      "required": false
+    },
+    {
+      "id": "mowziesmobs:wrought_helmet",
+      "required": false
+    },
+    {
+      "id": "mowziesmobs:wrought_axe",
+      "required": false
+    },
+    {
+      "id": "mowziesmobs:sol_visage",
+      "required": false
+    },
+    {
+      "id": "mowziesmobs:ice_crystal",
+      "required": false
+    },
+    {
+      "id": "mowziesmobs:geomancer_beads",
+      "required": false
+    },
+    {
+      "id": "mowziesmobs:sculptor_staff",
+      "required": false
+    },
+    {
+      "id": "mowziesmobs:geomancer_robe",
+      "required": false
+    },
+    {
+      "id": "mowziesmobs:geomancer_sandals",
+      "required": false
+    },
+    {
+      "id": "mowziesmobs:geomancer_belt",
+      "required": false
+    },
+    {
+      "id": "alexscaves:immortal_embryo",
+      "required": false
     }
   ]
 }
