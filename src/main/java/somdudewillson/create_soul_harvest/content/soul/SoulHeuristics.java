@@ -25,11 +25,16 @@ import somdudewillson.create_soul_harvest.config.SoulHarvestConfig;
 
 @SuppressWarnings("unused")
 public class SoulHeuristics {
+	public enum HeuristicMode { LINEAR, DECISION_TREE }
+
 	public record HeuristicOpinions(float t1, float t2, float t3) {}
 
 	@Nullable
 	public static HeuristicOpinions computeHeuristicOpinions(EntityType<?> entityType, ResourceLocation entityId, @Nullable ServerLevel level) {
-		return computeAdvancedHeuristicOpinions(entityType, entityId, level);
+		return switch (SoulHarvestConfig.getTierHeuristicMode()) {
+			case LINEAR -> computeBasicHeuristicOpinions(entityType, entityId, level);
+			case DECISION_TREE -> computeAdvancedHeuristicOpinions(entityType, entityId, level);
+		};
 	}
 
 	@SuppressWarnings("unchecked")

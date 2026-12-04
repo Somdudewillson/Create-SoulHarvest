@@ -384,6 +384,7 @@
   "create_soul_harvest.configuration.enableAbsoluteIce": "Absolute Ice",
   
   "create_soul_harvest.configuration.entityScanning": "Entity Scanning",
+  "create_soul_harvest.configuration.scanTierHeuristic": "Tier Heuristic Mode",
   "create_soul_harvest.configuration.scanDefaultRolls": "Default Rolls",
   "create_soul_harvest.configuration.scanRollsMult": "Roll Count Multiplier",
   

@@ -15,6 +15,7 @@ import static net.minecraftforge.common.ForgeConfigSpec.*;
 import somdudewillson.create_soul_harvest.compat.jei.SoulHarvestJeiHelper;
 import somdudewillson.create_soul_harvest.config.graph.ItemDependencyGraph;
 import somdudewillson.create_soul_harvest.config.graph.ModDependencyGraph;
+import somdudewillson.create_soul_harvest.content.soul.SoulHeuristics.HeuristicMode;
 import somdudewillson.create_soul_harvest.registry.ModBlocks;
 import somdudewillson.create_soul_harvest.registry.ModCreativeTabs;
 
@@ -30,6 +31,7 @@ public class SoulHarvestConfig {
 	public static BooleanValue ENABLE_ABSOLUTE_ICE;
 	
 	public static BooleanValue SCANNING_HAS_EGG_ONLY;
+	public static EnumValue<HeuristicMode> SCANNING_TIER_HEURISTIC;
 	public static IntValue SCANNING_DEFAULT_ROLLS;
 	public static DoubleValue SCANNING_ROLLS_MULT;
 	
@@ -72,6 +74,10 @@ public class SoulHarvestConfig {
 		SCANNING_HAS_EGG_ONLY = builder
 				.comment("Only scan mobs with spawn eggs")
 				.define("scanHasEggOnly", false);
+
+		SCANNING_TIER_HEURISTIC = builder
+				.comment("Heuristic used to guess tiers for mobs without explicit soul data or tags (DECISION_TREE = more advanced decision-tree heuristic, LINEAR = legacy linear model)")
+				.defineEnum("scanTierHeuristic", HeuristicMode.DECISION_TREE);
 
 		SCANNING_DEFAULT_ROLLS = builder
 				.comment("Default number of sampling rolls per entity")
@@ -155,6 +161,10 @@ public class SoulHarvestConfig {
 
 	public static double getExtractorStressImpact() {
 		return isLoaded() && EXTRACTOR_STRESS_IMPACT != null ? EXTRACTOR_STRESS_IMPACT.get() : 8.0;
+	}
+
+	public static HeuristicMode getTierHeuristicMode() {
+		return isLoaded() && SCANNING_TIER_HEURISTIC != null ? SCANNING_TIER_HEURISTIC.get() : HeuristicMode.DECISION_TREE;
 	}
 
 	//? neoforge {
