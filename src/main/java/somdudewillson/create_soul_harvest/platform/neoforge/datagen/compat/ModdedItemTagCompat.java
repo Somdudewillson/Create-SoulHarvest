@@ -24,6 +24,7 @@ public class ModdedItemTagCompat {
 		registerCreate();
 		registerArtifacts();
 		registerIceAndFire();
+		registerMowziesMobs();
 	}
 
 	private void registerCreate() {
@@ -43,6 +44,20 @@ public class ModdedItemTagCompat {
 		mod.add("gorgon_head", STANDARD_GRIND_DROP_FORBIDDEN);
 		mod.add("cyclops_eye", LOOT_TOKEN_ONLY);
 		mod.add("hydra_heart", LOOT_TOKEN_ONLY);
+	}
+
+	private void registerMowziesMobs() {
+		ModItemRegistrar mod = forMod("mowziesmobs");
+		mod.add("wrought_helmet", 		LOOT_TOKEN_ONLY);
+		mod.add("wrought_axe", 			LOOT_TOKEN_ONLY);
+		mod.add("sol_visage", 			LOOT_TOKEN_ONLY);
+		mod.add("ice_crystal", 			LOOT_TOKEN_ONLY);
+
+		mod.add("geomancer_beads", 		LOOT_TOKEN_ONLY);
+		mod.add("sculptor_staff",		LOOT_TOKEN_ONLY);
+		mod.add("geomancer_robe", 		LOOT_TOKEN_ONLY);
+		mod.add("geomancer_sandals",	LOOT_TOKEN_ONLY);
+		mod.add("geomancer_belt", 		LOOT_TOKEN_ONLY);
 	}
 
 	public List<CompatEntry> getEntries(TagKey<Item> tag) {
